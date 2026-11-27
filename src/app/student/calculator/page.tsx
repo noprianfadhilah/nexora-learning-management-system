@@ -1484,7 +1484,7 @@ export default function StudentCalculatorPage() {
           <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-violet-500 via-pink-400 to-cyan-400" />
 
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+            © {2026} NEXORA. Learning beyond boundaries.
           </p>
 
           <Link

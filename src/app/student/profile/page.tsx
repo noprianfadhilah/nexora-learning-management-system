@@ -977,7 +977,7 @@ export default function StudentProfilePage() {
           <footer className="text-center mt-12 pb-4">
             <div className="w-12 h-1 rounded-full bg-gradient-to-r from-violet-500 via-pink-400 to-cyan-400 mx-auto mb-4" />
             <p className="text-xs text-gray-500">
-              © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+              © {2026} NEXORA. Learning beyond boundaries.
             </p>
           </footer>
         </section>

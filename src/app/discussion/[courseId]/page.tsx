@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -21,7 +21,7 @@ type Profile = {
   role: "teacher" | "student";
 };
 
-export default function DiscussionPage() {
+function DiscussionContent() {
   const params = useParams();
   const courseId = String(params.courseId);
 
@@ -314,5 +314,21 @@ export default function DiscussionPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function DiscussionPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#F8F6FF]">
+          <div className="rounded-2xl bg-white px-6 py-4 text-sm text-[#7955C8] shadow-sm">
+            Memuat ruang diskusi...
+          </div>
+        </main>
+      }
+    >
+      <DiscussionContent />
+    </Suspense>
   );
 }

@@ -346,7 +346,7 @@ export default function TeacherGuidePage() {
         <footer className="mt-12 pb-3">
           <div className="h-px bg-gradient-to-r from-transparent via-purple-200 to-transparent" />
           <p className="pt-5 text-center text-xs text-slate-400">
-            © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+            © {2026} NEXORA. Learning beyond boundaries.
           </p>
         </footer>
       </section>

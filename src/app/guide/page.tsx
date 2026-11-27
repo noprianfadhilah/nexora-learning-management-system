@@ -641,7 +641,7 @@ export default function GuidePage() {
         <footer className="mt-10 pb-5 text-center">
           <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-violet-500 via-pink-400 to-cyan-400" />
           <p className="text-xs font-medium text-slate-500">
-            © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+            © {2026} NEXORA. Learning beyond boundaries.
           </p>
         </footer>
       </div>

@@ -696,7 +696,7 @@ export default function TeacherFeedbackPage() {
         </div>
 
         <footer className="py-7 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} NEXORA • Kritik dan Saran
+          © {2026} NEXORA • Kritik dan Saran
         </footer>
       </div>
 

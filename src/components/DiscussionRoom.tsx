@@ -859,7 +859,7 @@ export default function DiscussionRoom({
             <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-purple-400 via-pink-300 to-cyan-300" />
             <div className="flex flex-col items-center justify-between gap-2 py-5 text-center sm:flex-row sm:text-left">
               <p className="text-xs font-semibold text-slate-400">
-                © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+                © {2026} NEXORA. Learning beyond boundaries.
               </p>
               <p className="text-xs text-slate-400">
                 Ruang Diskusi · Listrik Dinamis

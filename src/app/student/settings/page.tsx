@@ -680,7 +680,7 @@ export default function StudentSettingsPage() {
                 </p>
 
                 <div className="mt-4 rounded-xl bg-[#f8f5ff] p-3 text-xs text-[#8060c8]">
-                  © {new Date().getFullYear()} NEXORA
+                  © {2026} NEXORA
                 </div>
               </section>
 

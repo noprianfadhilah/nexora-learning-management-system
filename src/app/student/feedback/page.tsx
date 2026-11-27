@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import StudentSidebar from "@/components/StudentSidebar";
 
@@ -50,6 +50,8 @@ const categories = [
 ];
 
 export default function StudentFeedbackPage() {
+  const router = useRouter();
+
   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -62,6 +64,11 @@ export default function StudentFeedbackPage() {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
   const [studentName, setStudentName] = useState("Siswa");
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push("/login");
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -242,7 +249,7 @@ export default function StudentFeedbackPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#f0edff] via-[#eff6ff] to-[#fff1e9]">
-      <StudentSidebar />
+      <StudentSidebar onLogout={handleLogout} />
 
       <main className="min-h-screen px-4 py-6 sm:px-6 lg:ml-72 lg:px-10">
         <div className="mx-auto max-w-7xl space-y-8">

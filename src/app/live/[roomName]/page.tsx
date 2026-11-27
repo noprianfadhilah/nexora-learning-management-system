@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -34,7 +34,7 @@ declare global {
   }
 }
 
-export default function LiveMeetingPage() {
+function LiveMeetingContent() {
   const params = useParams();
   const router = useRouter();
 
@@ -56,6 +56,8 @@ export default function LiveMeetingPage() {
         error: authError,
       } = await supabase.auth.getUser();
 
+      if (cancelled) return;
+
       if (authError || !user) {
         router.replace("/login");
         return;
@@ -66,6 +68,8 @@ export default function LiveMeetingPage() {
         .select("full_name, role")
         .eq("id", user.id)
         .maybeSingle();
+
+      if (cancelled) return;
 
       if (profileError || !profile) {
         setError("Profil akun tidak dapat ditemukan.");
@@ -79,8 +83,6 @@ export default function LiveMeetingPage() {
         return;
       }
 
-      if (cancelled) return;
-
       setDisplayName(profile.full_name || "Pengguna NEXORA");
       setRole(profile.role);
 
@@ -92,14 +94,21 @@ export default function LiveMeetingPage() {
             ) as HTMLScriptElement | null;
 
             if (existing) {
+              if (existing.dataset.loaded === "true") {
+                resolve();
+                return;
+              }
+
               existing.addEventListener("load", () => resolve(), {
                 once: true,
               });
+
               existing.addEventListener(
                 "error",
                 () => reject(new Error("Gagal memuat Jitsi.")),
                 { once: true }
               );
+
               return;
             }
 
@@ -107,9 +116,13 @@ export default function LiveMeetingPage() {
             script.id = "jitsi-external-api";
             script.src = "https://meet.jit.si/external_api.js";
             script.async = true;
-            script.onload = () => resolve();
+            script.onload = () => {
+              script.dataset.loaded = "true";
+              resolve();
+            };
             script.onerror = () =>
               reject(new Error("Gagal memuat layanan Jitsi."));
+
             document.body.appendChild(script);
           });
         }
@@ -142,7 +155,11 @@ export default function LiveMeetingPage() {
 
         api.addEventListener("readyToClose", () => {
           api.dispose();
-          apiRef.current = null;
+
+          if (apiRef.current === api) {
+            apiRef.current = null;
+          }
+
           router.push(
             profile.role === "teacher"
               ? "/teacher/live"
@@ -152,11 +169,14 @@ export default function LiveMeetingPage() {
 
         setLoading(false);
       } catch (err) {
+        if (cancelled) return;
+
         setError(
           err instanceof Error
             ? err.message
             : "Terjadi kesalahan saat membuka meeting."
         );
+
         setLoading(false);
       }
     }
@@ -190,6 +210,7 @@ export default function LiveMeetingPage() {
             >
               nexora<span className="text-[#F29BC3]">.</span>
             </Link>
+
             <p className="mt-1 text-xs text-gray-400">
               {displayName || "Memuat akun..."} · Live Learning
             </p>
@@ -208,6 +229,7 @@ export default function LiveMeetingPage() {
             <h1 className="font-bold text-[#35264F]">
               Ruang Live Learning
             </h1>
+
             <p className="mt-1 break-all text-xs text-gray-400">
               Kode ruang: {roomName}
             </p>
@@ -233,5 +255,21 @@ export default function LiveMeetingPage() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function LiveMeetingPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#F8F6FF]">
+          <div className="rounded-2xl bg-white px-6 py-4 text-sm text-[#7955C8] shadow-sm">
+            Memuat ruang Live Learning...
+          </div>
+        </main>
+      }
+    >
+      <LiveMeetingContent />
+    </Suspense>
   );
 }

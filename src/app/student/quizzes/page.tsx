@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -98,9 +97,14 @@ export default function StudentQuizzesPage() {
   const [aiFeedback, setAiFeedback] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
   const [error, setError] = useState("");
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
 
   const submittedRef = useRef(false);
   const savingRef = useRef(false);
+
+  useEffect(() => {
+    setCurrentYear(2026);
+  }, []);
 
   const loadQuizzes = useCallback(async () => {
     setLoading(true);
@@ -374,7 +378,10 @@ export default function StudentQuizzesPage() {
         }
 
         setAiFeedback(feedbackText);
-        console.log("AI Feedback berhasil disimpan untuk attempt:", attemptId);
+        console.log(
+          "AI Feedback berhasil disimpan untuk attempt:",
+          attemptId
+        );
       } catch (aiError: any) {
         console.error("AI Feedback error:", aiError);
 
@@ -1103,7 +1110,7 @@ export default function StudentQuizzesPage() {
           <footer className="mt-12 pb-5 text-center">
             <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-violet-500 via-pink-400 to-cyan-400" />
             <p className="text-xs text-slate-400">
-              © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
+              © {currentYear ?? ""} NEXORA. Learning beyond boundaries.
             </p>
           </footer>
         </div>
