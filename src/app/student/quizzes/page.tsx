@@ -525,7 +525,7 @@ export default function StudentQuizzesPage() {
     <div className="min-h-screen bg-gradient-to-br from-[#f4efff] via-[#fff5fa] to-[#edf8ff] text-slate-800">
       <StudentSidebar onLogout={handleLogout} />
 
-      <main className="min-h-screen px-4 py-6 sm:px-6 lg:ml-64 lg:px-9 xl:px-12">
+      <main className="min-h-screen px-4 py-6 sm:px-6 md:ml-64 lg:px-9 xl:px-12">
         <div className="mx-auto max-w-6xl">
           {/* MOBILE HEADER */}
           <div className="mb-6 flex items-center justify-between lg:hidden">

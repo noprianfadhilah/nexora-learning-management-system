@@ -444,7 +444,7 @@ export default function StudentProfilePage() {
       <div className="flex min-h-screen">
         <StudentSidebar onLogout={handleLogout} />
 
-        <section className="flex-1 min-w-0 lg:ml-64 p-4 sm:p-6 xl:p-9">
+        <section className="flex-1 min-w-0 md:ml-64 p-4 sm:p-6 xl:p-9">
           {/* HEADER MOBILE */}
           <div className="lg:hidden flex items-center justify-between mb-6">
             <Link href="/courses" className="flex items-center gap-2">

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 type TeacherSidebarProps = {
   onLogout: () => void;
@@ -127,9 +128,45 @@ export default function TeacherSidebar({
   onLogout,
 }: TeacherSidebarProps) {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsOpen(false);
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   return (
-    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col overflow-hidden border-r border-violet-100 bg-gradient-to-b from-[#f5efff] via-[#fff7fb] to-[#edf7ff] p-5 shadow-[5px_0_25px_rgba(139,92,246,0.08)] md:flex">
+    <>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        aria-label="Buka menu navigasi"
+        aria-expanded={isOpen}
+        className="fixed left-4 top-4 z-[60] flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-white/95 text-xl text-violet-700 shadow-lg backdrop-blur-md md:hidden"
+      >
+        ☰
+      </button>
+
+      {isOpen && (
+        <button
+          type="button"
+          aria-label="Tutup menu navigasi"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-[65] bg-slate-900/40 backdrop-blur-[2px] md:hidden"
+        />
+      )}
+
+      <aside className={`fixed left-0 top-0 z-[70] flex h-[100dvh] w-[min(82vw,280px)] flex-col overflow-hidden border-r border-violet-100 bg-gradient-to-b from-[#f5efff] via-[#fff7fb] to-[#edf7ff] p-4 shadow-[5px_0_25px_rgba(139,92,246,0.12)] transition-transform duration-300 ease-in-out md:z-40 md:h-screen md:w-64 md:translate-x-0 md:p-5 md:shadow-[5px_0_25px_rgba(139,92,246,0.08)] ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}>
 
       {/* Dekorasi background */}
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-purple-200/40 blur-3xl" />
@@ -154,6 +191,15 @@ export default function TeacherSidebar({
         </div>
       </Link>
 
+      <button
+        type="button"
+        onClick={() => setIsOpen(false)}
+        aria-label="Tutup menu"
+        className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-violet-100 bg-white text-lg font-bold text-violet-600 shadow-sm md:hidden"
+      >
+        ✕
+      </button>
+
       {/* Label menu */}
       <div className="relative mb-4 mt-8 flex shrink-0 items-center justify-between px-2">
         <p className="text-[11px] font-extrabold uppercase tracking-[2px] text-violet-500">
@@ -175,6 +221,7 @@ export default function TeacherSidebar({
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setIsOpen(false)}
               aria-current={isActive ? "page" : undefined}
               className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-[13px] font-bold transition-all duration-200 ${
                 isActive
@@ -242,6 +289,7 @@ export default function TeacherSidebar({
       <p className="relative mt-3 shrink-0 text-center text-[9px] font-semibold tracking-wider text-violet-300">
         NEXORA TEACHER SPACE ✦
       </p>
-    </aside>
+      </aside>
+    </>
   );
 }

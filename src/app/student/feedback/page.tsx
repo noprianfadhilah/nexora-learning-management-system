@@ -251,7 +251,7 @@ export default function StudentFeedbackPage() {
     <div className="min-h-screen bg-gradient-to-br from-[#f0edff] via-[#eff6ff] to-[#fff1e9]">
       <StudentSidebar onLogout={handleLogout} />
 
-      <main className="min-h-screen px-4 py-6 sm:px-6 lg:ml-72 lg:px-10">
+      <main className="min-h-screen px-4 py-6 sm:px-6 md:ml-64 lg:px-10">
         <div className="mx-auto max-w-7xl space-y-8">
 
           {/* HERO */}

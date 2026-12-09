@@ -456,7 +456,7 @@ export default function StudentMaterialsPage() {
     <div className="min-h-screen overflow-x-hidden bg-gradient-to-br from-[#f1edff] via-[#fff0f7] to-[#e8f6ff] text-slate-800">
       <StudentSidebar onLogout={handleLogout} />
 
-      <main className="relative min-h-screen px-4 pb-12 pt-6 sm:px-6 lg:ml-64 lg:px-9 lg:pt-9">
+      <main className="relative min-h-screen px-4 pb-12 pt-6 sm:px-6 md:ml-64 lg:px-9 lg:pt-9">
         <div className="pointer-events-none fixed -right-24 top-10 h-80 w-80 rounded-full bg-fuchsia-300/30 blur-3xl" />
         <div className="pointer-events-none fixed -left-24 top-[45%] h-72 w-72 rounded-full bg-sky-300/30 blur-3xl" />
         <div className="pointer-events-none fixed bottom-0 right-[20%] h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />

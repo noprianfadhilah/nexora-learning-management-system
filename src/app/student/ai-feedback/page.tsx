@@ -210,7 +210,7 @@ export default function StudentAIFeedbackPage() {
     <div className="min-h-screen bg-gradient-to-br from-[#f4efff] via-[#fff5fa] to-[#edf8ff] text-[#30264b]">
       <StudentSidebar onLogout={handleLogout} />
 
-      <main className="px-4 py-6 sm:px-6 lg:ml-64 lg:p-9">
+      <main className="px-4 py-6 sm:px-6 md:ml-64 lg:p-9">
         <div className="mx-auto max-w-7xl">
 
           {/* HEADER */}
