@@ -465,8 +465,10 @@ export default function StudentDashboard() {
       <div className="flex min-h-screen">
         <StudentSidebar onLogout={handleLogout} />
 
-        <section className="flex-1 min-w-0 lg:ml-64 p-4 sm:p-6 xl:p-9">
-          <div className="lg:hidden flex items-center justify-between mb-6">
+        {/* Perubahan responsif: margin mengikuti breakpoint sidebar */}
+        <section className="flex-1 min-w-0 md:ml-64 p-4 pt-20 sm:p-6 sm:pt-20 md:pt-6 xl:p-9">
+          {/* Header khusus HP */}
+          <div className="md:hidden flex items-center justify-between mb-6 pl-14 min-h-11">
             <Link href="/courses" className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-500 to-pink-400 flex items-center justify-center text-white text-xl shadow-lg">
                 ✦

@@ -37,7 +37,7 @@ const menuItems = [
     icon: "💭",
     href: "/student/reflections",
     color: "from-fuchsia-400 to-pink-500",
-    active: "bg-fuchsia-100 text-fuchsia-700",
+    active: "bg-fuchsia-100 text-pink-700",
   },
   {
     title: "Kuis Pembelajaran",
@@ -130,6 +130,7 @@ export default function StudentSidebar({
 }: StudentSidebarProps) {
   const pathname = usePathname();
   const [isTeacher, setIsTeacher] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     async function checkRole() {
@@ -153,122 +154,180 @@ export default function StudentSidebar({
     checkRole();
   }, []);
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   function returnToTeacher() {
     sessionStorage.removeItem("nexora_teacher_preview");
     window.location.href = "/teacher";
   }
 
   return (
-    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col overflow-hidden border-r border-violet-100 bg-gradient-to-b from-[#f5efff] via-[#fff7fb] to-[#edf7ff] p-5 shadow-[5px_0_25px_rgba(139,92,246,0.08)] md:flex">
-
-      {/* Dekorasi background */}
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-purple-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-cyan-200/40 blur-3xl" />
-
-      {/* Logo */}
-      <Link
-        href="/courses"
-        className="relative flex shrink-0 items-center gap-2 rounded-2xl border border-white/80 bg-white/75 px-4 py-4 shadow-sm backdrop-blur-sm transition hover:shadow-md"
-      >
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-500 to-pink-400 text-2xl font-black text-white shadow-md">
-          n
-        </div>
-
-        <div>
-          <span className="text-2xl font-black tracking-tight text-transparent bg-gradient-to-r from-violet-700 via-purple-600 to-pink-500 bg-clip-text">
-            nexora.
-          </span>
-          <p className="text-[9px] font-bold uppercase tracking-[2px] text-violet-400">
-            Learning Management
-          </p>
-        </div>
-      </Link>
-
-      {/* Judul menu */}
-      <div className="relative mb-4 mt-8 flex shrink-0 items-center justify-between px-2">
-        <p className="text-[11px] font-extrabold uppercase tracking-[2px] text-violet-500">
-          Menu Pembelajaran
-        </p>
-        <span className="h-2 w-2 rounded-full bg-gradient-to-r from-pink-400 to-violet-500" />
-      </div>
-
-      {/* Navigasi */}
-      <nav className="relative min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1 [scrollbar-color:#d8c6f5_transparent] [scrollbar-width:thin]">
-        {menuItems.map((item) => {
-          const isActive =
-            item.title === "Dashboard"
-              ? pathname === "/courses"
-              : pathname === item.href ||
-                pathname.startsWith(item.href + "/");
-
-          return (
-            <Link
-              key={item.title}
-              href={item.href}
-              aria-current={isActive ? "page" : undefined}
-              className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-[13px] font-bold transition-all duration-200 ${
-                isActive
-                  ? `${item.active} border-white shadow-[0_4px_12px_rgba(139,92,246,0.10)]`
-                  : "border-transparent bg-white/45 text-slate-600 hover:border-white hover:bg-white/90 hover:text-violet-700 hover:shadow-sm"
-              }`}
-            >
-              {isActive && (
-                <span
-                  className={`absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b ${item.color}`}
-                />
-              )}
-
-              <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base transition-all duration-200 ${
-                  isActive
-                    ? `bg-gradient-to-br ${item.color} text-white shadow-sm`
-                    : "bg-white shadow-sm group-hover:scale-105"
-                }`}
-              >
-                {item.icon}
-              </span>
-
-              <span className="min-w-0 flex-1 leading-snug">
-                {item.title}
-              </span>
-
-              {isActive && (
-                <span className="h-2 w-2 shrink-0 rounded-full bg-current opacity-70" />
-              )}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Kembali ke guru */}
-      {isTeacher && (
-        <button
-          type="button"
-          onClick={returnToTeacher}
-          className="relative mb-3 mt-4 flex shrink-0 items-center gap-3 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-100 to-pink-100 p-3.5 text-left text-xs font-extrabold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-lg shadow-sm">
-            👩‍🏫
-          </span>
-          <span>Kembali ke Tampilan Guru</span>
-        </button>
-      )}
-
-      {/* Tombol keluar */}
+    <>
+      {/* Tombol menu khusus HP */}
       <button
         type="button"
-        onClick={onLogout}
-        className="relative mt-2 flex shrink-0 items-center gap-3 rounded-2xl border border-rose-100 bg-white/70 p-3.5 text-left text-sm font-bold text-rose-500 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+        onClick={() => setIsOpen(true)}
+        aria-label="Buka menu navigasi"
+        aria-expanded={isOpen}
+        className="fixed left-4 top-4 z-[60] flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100 bg-white/95 text-xl text-violet-700 shadow-lg backdrop-blur-md transition hover:bg-violet-50 md:hidden"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-100 to-pink-100 text-lg">
-          ↪
-        </span>
-        Keluar
+        ☰
       </button>
 
-      <p className="relative mt-3 shrink-0 text-center text-[9px] font-semibold tracking-wider text-violet-300">
-        NEXORA LEARNING SPACE ✦
-      </p>
-    </aside>
+      {/* Background gelap ketika menu HP terbuka */}
+      {isOpen && (
+        <button
+          type="button"
+          aria-label="Tutup menu navigasi"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-[65] bg-slate-900/40 backdrop-blur-[2px] md:hidden"
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed left-0 top-0 z-[70] flex h-[100dvh] w-[min(82vw,280px)] flex-col overflow-hidden border-r border-violet-100 bg-gradient-to-b from-[#f5efff] via-[#fff7fb] to-[#edf7ff] p-4 shadow-[5px_0_25px_rgba(139,92,246,0.12)] transition-transform duration-300 ease-in-out md:z-40 md:w-64 md:translate-x-0 md:p-5 md:shadow-[5px_0_25px_rgba(139,92,246,0.08)] ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Dekorasi background */}
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-purple-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-cyan-200/40 blur-3xl" />
+
+        {/* Header sidebar */}
+        <div className="relative flex shrink-0 items-center gap-2">
+          <Link
+            href="/courses"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-white/80 bg-white/75 px-3 py-3 shadow-sm backdrop-blur-sm transition hover:shadow-md md:px-4 md:py-4"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-purple-500 to-pink-400 text-2xl font-black text-white shadow-md">
+              n
+            </div>
+
+            <div className="min-w-0">
+              <span className="bg-gradient-to-r from-violet-700 via-purple-600 to-pink-500 bg-clip-text text-2xl font-black tracking-tight text-transparent">
+                nexora.
+              </span>
+              <p className="text-[8px] font-bold uppercase tracking-[1.5px] text-violet-400">
+                Learning Management
+              </p>
+            </div>
+          </Link>
+
+          {/* Tombol tutup khusus HP */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Tutup menu"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-100 bg-white text-lg font-bold text-violet-600 shadow-sm md:hidden"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Judul menu */}
+        <div className="relative mb-4 mt-7 flex shrink-0 items-center justify-between px-2 md:mt-8">
+          <p className="text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500 md:text-[11px]">
+            Menu Pembelajaran
+          </p>
+          <span className="h-2 w-2 rounded-full bg-gradient-to-r from-pink-400 to-violet-500" />
+        </div>
+
+        {/* Navigasi */}
+        <nav className="relative min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-1 [scrollbar-color:#d8c6f5_transparent] [scrollbar-width:thin]">
+          {menuItems.map((item) => {
+            const isActive =
+              item.title === "Dashboard"
+                ? pathname === "/courses"
+                : pathname === item.href ||
+                  pathname.startsWith(item.href + "/");
+
+            return (
+              <Link
+                key={item.title}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                aria-current={isActive ? "page" : undefined}
+                className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-[12px] font-bold transition-all duration-200 md:text-[13px] ${
+                  isActive
+                    ? `${item.active} border-white shadow-[0_4px_12px_rgba(139,92,246,0.10)]`
+                    : "border-transparent bg-white/45 text-slate-600 hover:border-white hover:bg-white/90 hover:text-violet-700 hover:shadow-sm"
+                }`}
+              >
+                {isActive && (
+                  <span
+                    className={`absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b ${item.color}`}
+                  />
+                )}
+
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base transition-all duration-200 ${
+                    isActive
+                      ? `bg-gradient-to-br ${item.color} text-white shadow-sm`
+                      : "bg-white shadow-sm group-hover:scale-105"
+                  }`}
+                >
+                  {item.icon}
+                </span>
+
+                <span className="min-w-0 flex-1 leading-snug">
+                  {item.title}
+                </span>
+
+                {isActive && (
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-current opacity-70" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Kembali ke guru */}
+        {isTeacher && (
+          <button
+            type="button"
+            onClick={returnToTeacher}
+            className="relative mb-3 mt-4 flex shrink-0 items-center gap-3 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-100 to-pink-100 p-3.5 text-left text-xs font-extrabold text-violet-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-lg shadow-sm">
+              👩‍🏫
+            </span>
+            <span>Kembali ke Tampilan Guru</span>
+          </button>
+        )}
+
+        {/* Tombol keluar */}
+        <button
+          type="button"
+          onClick={onLogout}
+          className="relative mt-2 flex shrink-0 items-center gap-3 rounded-2xl border border-rose-100 bg-white/70 p-3.5 text-left text-sm font-bold text-rose-500 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-100 to-pink-100 text-lg">
+            ↪
+          </span>
+          Keluar
+        </button>
+
+        <p className="relative mt-3 shrink-0 text-center text-[9px] font-semibold tracking-wider text-violet-300">
+          NEXORA LEARNING SPACE ✦
+        </p>
+      </aside>
+    </>
   );
 }
