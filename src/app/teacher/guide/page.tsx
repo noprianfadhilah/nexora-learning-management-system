@@ -9,18 +9,59 @@ import ModeSwitcher from "@/components/ModeSwitcher";
 
 const guideSections = [
   {
+    icon: "🏠",
+    title: "Dashboard Guru",
+    subtitle: "Kenali halaman utama ruang kerja guru",
+    color: "from-violet-50 to-purple-100",
+    iconBg: "bg-violet-100",
+    steps: [
+      "Buka menu Dashboard untuk melihat halaman utama guru.",
+      "Kenali ringkasan informasi dan aktivitas pembelajaran yang ditampilkan.",
+      "Gunakan menu navigasi di sebelah kiri untuk membuka fitur yang dibutuhkan.",
+      "Pilih fitur sesuai aktivitas pembelajaran yang ingin dilakukan.",
+    ],
+  },
+  {
     icon: "📚",
     title: "Mengelola Materi",
     subtitle: "Atur materi dan sumber belajar fisika",
     color: "from-violet-50 to-purple-100",
     iconBg: "bg-violet-100",
-    iconColor: "text-violet-700",
     steps: [
       "Buka menu Kelola Materi pada dashboard guru.",
       "Tambahkan bab dan subbab pembelajaran.",
-      "Masukkan isi materi sesuai kebutuhan.",
-      "Tambahkan sumber belajar berupa dokumen, gambar, atau video.",
-      "Simpan materi agar dapat ditampilkan pada halaman siswa.",
+      "Masukkan judul, deskripsi, dan isi materi sesuai kebutuhan.",
+      "Tambahkan sumber belajar seperti dokumen, gambar, video, atau tautan.",
+      "Simpan materi agar dapat diakses oleh siswa.",
+      "Periksa kembali materi yang telah dibuat untuk memastikan informasi sudah sesuai.",
+    ],
+  },
+  {
+    icon: "📝",
+    title: "Mengelola Tugas",
+    subtitle: "Berikan dan pantau pengerjaan tugas siswa",
+    color: "from-pink-50 to-rose-100",
+    iconBg: "bg-pink-100",
+    steps: [
+      "Buka menu Tugas pada sidebar guru.",
+      "Buat tugas baru dan lengkapi informasi yang diperlukan.",
+      "Tentukan instruksi serta materi atau pembelajaran yang berkaitan dengan tugas.",
+      "Simpan tugas agar dapat dilihat oleh siswa.",
+      "Pantau pengumpulan dan hasil pengerjaan tugas melalui halaman pengelolaan tugas.",
+    ],
+  },
+  {
+    icon: "💭",
+    title: "Refleksi Pembelajaran",
+    subtitle: "Ketahui pengalaman belajar dan kesulitan siswa",
+    color: "from-emerald-50 to-teal-100",
+    iconBg: "bg-emerald-100",
+    steps: [
+      "Buka menu Refleksi Pembelajaran.",
+      "Periksa daftar refleksi yang telah dikirimkan siswa.",
+      "Baca pengalaman belajar, hal baru yang ditemukan, serta kesulitan yang dialami siswa.",
+      "Berikan tanggapan atau umpan balik pada refleksi siswa.",
+      "Gunakan hasil refleksi untuk mengetahui kebutuhan belajar siswa dan memperbaiki pembelajaran.",
     ],
   },
   {
@@ -29,40 +70,26 @@ const guideSections = [
     subtitle: "Buat latihan dan evaluasi pembelajaran",
     color: "from-pink-50 to-rose-100",
     iconBg: "bg-pink-100",
-    iconColor: "text-pink-700",
     steps: [
       "Buka menu Kelola Kuis.",
       "Buat kuis baru dan masukkan judul serta deskripsi.",
       "Tambahkan pertanyaan dan pilihan jawaban.",
-      "Tentukan kunci jawaban dan penjelasan.",
+      "Tentukan kunci jawaban serta penjelasan untuk setiap soal.",
       "Simpan kuis yang telah dibuat.",
-    ],
-  },
-  {
-    icon: "🤖",
-    title: "AI Feedback",
-    subtitle: "Manfaatkan umpan balik otomatis untuk siswa",
-    color: "from-sky-50 to-cyan-100",
-    iconBg: "bg-sky-100",
-    iconColor: "text-sky-700",
-    steps: [
-      "Buka menu AI Feedback.",
-      "Lihat hasil pengerjaan kuis siswa.",
-      "Periksa nilai dan jawaban siswa.",
-      "Gunakan umpan balik untuk mengetahui konsep yang sudah dikuasai dan yang perlu dipelajari kembali.",
+      "Pantau hasil pengerjaan kuis siswa untuk mengetahui pencapaian belajar mereka.",
     ],
   },
   {
     icon: "👨‍🎓",
     title: "Mengelola Data Siswa",
-    subtitle: "Kenali dan pantau aktivitas belajar siswa",
+    subtitle: "Kenali dan pantau informasi siswa",
     color: "from-emerald-50 to-teal-100",
     iconBg: "bg-emerald-100",
-    iconColor: "text-emerald-700",
     steps: [
       "Buka menu Data Siswa.",
-      "Lihat daftar akun siswa yang terdaftar.",
-      "Pantau informasi dan aktivitas pembelajaran siswa yang tersedia.",
+      "Lihat daftar akun siswa yang terdaftar di NEXORA.",
+      "Periksa informasi siswa yang tersedia.",
+      "Gunakan data tersebut untuk membantu memantau aktivitas pembelajaran siswa.",
     ],
   },
   {
@@ -71,11 +98,26 @@ const guideSections = [
     subtitle: "Evaluasi perkembangan pembelajaran",
     color: "from-orange-50 to-amber-100",
     iconBg: "bg-orange-100",
-    iconColor: "text-orange-700",
     steps: [
       "Buka menu Analitik.",
-      "Periksa hasil pembelajaran berdasarkan data yang tersedia.",
-      "Gunakan informasi tersebut untuk mengevaluasi proses pembelajaran.",
+      "Periksa ringkasan data pembelajaran yang tersedia.",
+      "Amati informasi hasil belajar dan aktivitas siswa.",
+      "Gunakan data tersebut untuk mengevaluasi proses pembelajaran.",
+      "Jadikan hasil analisis sebagai bahan pertimbangan dalam menentukan tindak lanjut pembelajaran.",
+    ],
+  },
+  {
+    icon: "🤖",
+    title: "AI Feedback",
+    subtitle: "Manfaatkan umpan balik berbantuan kecerdasan buatan",
+    color: "from-sky-50 to-cyan-100",
+    iconBg: "bg-sky-100",
+    steps: [
+      "Buka menu AI Feedback.",
+      "Periksa hasil pengerjaan kuis siswa yang tersedia.",
+      "Amati nilai, jawaban, dan umpan balik yang dihasilkan.",
+      "Gunakan informasi tersebut untuk mengetahui konsep yang sudah dikuasai dan yang masih perlu dipelajari.",
+      "Jadikan hasil AI Feedback sebagai bahan pendukung dalam memberikan arahan belajar kepada siswa.",
     ],
   },
   {
@@ -84,11 +126,12 @@ const guideSections = [
     subtitle: "Bangun komunikasi bersama siswa",
     color: "from-indigo-50 to-blue-100",
     iconBg: "bg-indigo-100",
-    iconColor: "text-indigo-700",
     steps: [
       "Buka menu Ruang Diskusi.",
-      "Pantau diskusi antara guru dan siswa.",
-      "Berikan arahan atau tanggapan terhadap diskusi pembelajaran.",
+      "Periksa topik dan percakapan yang tersedia.",
+      "Ikuti diskusi yang berkaitan dengan pembelajaran.",
+      "Berikan tanggapan, penjelasan, atau arahan terhadap pertanyaan siswa.",
+      "Gunakan ruang diskusi untuk mendukung komunikasi dan kolaborasi dalam belajar.",
     ],
   },
   {
@@ -97,11 +140,12 @@ const guideSections = [
     subtitle: "Selenggarakan pembelajaran secara langsung",
     color: "from-rose-50 to-pink-100",
     iconBg: "bg-rose-100",
-    iconColor: "text-rose-700",
     steps: [
       "Buka menu Live Learning.",
-      "Kelola informasi kegiatan pembelajaran langsung.",
-      "Bagikan informasi pertemuan kepada siswa.",
+      "Buat atau kelola sesi pembelajaran langsung.",
+      "Lengkapi informasi pertemuan sesuai kebutuhan.",
+      "Bagikan informasi sesi kepada siswa agar mereka dapat mengikuti pembelajaran.",
+      "Gunakan ruang Live Learning untuk mendukung kegiatan belajar dan tanya jawab secara langsung.",
     ],
   },
   {
@@ -110,11 +154,27 @@ const guideSections = [
     subtitle: "Eksplorasi konsep fisika secara interaktif",
     color: "from-cyan-50 to-sky-100",
     iconBg: "bg-cyan-100",
-    iconColor: "text-cyan-700",
     steps: [
       "Buka menu Simulasi Fisika.",
       "Pilih simulasi yang ingin digunakan.",
-      "Gunakan simulasi sebagai pendukung kegiatan pembelajaran fisika.",
+      "Jalankan simulasi dan amati perubahan yang ditampilkan.",
+      "Ubah parameter yang tersedia untuk mengeksplorasi suatu konsep fisika.",
+      "Manfaatkan hasil pengamatan sebagai pendukung kegiatan pembelajaran.",
+    ],
+  },
+  {
+    icon: "🧮",
+    title: "Kalkulator Materi",
+    subtitle: "Bantu perhitungan konsep listrik secara praktis",
+    color: "from-amber-50 to-orange-100",
+    iconBg: "bg-amber-100",
+    steps: [
+      "Buka menu Kalkulator Materi pada sidebar guru.",
+      "Pilih tab Hukum Ohm untuk menghitung tegangan, kuat arus, atau hambatan berdasarkan besaran yang diketahui.",
+      "Pilih tab Rangkaian Seri & Paralel untuk menghitung hambatan pengganti, arus total, serta besaran listrik pada setiap resistor.",
+      "Pilih tab Energi & Daya untuk menghitung daya listrik dan energi listrik berdasarkan nilai tegangan, arus, dan waktu.",
+      "Pilih tab Listrik Rumah untuk menghitung perkiraan konsumsi energi dan biaya listrik berdasarkan peralatan yang digunakan.",
+      "Masukkan nilai besaran yang diperlukan, kemudian periksa hasil perhitungan yang ditampilkan.",
     ],
   },
   {
@@ -123,12 +183,67 @@ const guideSections = [
     subtitle: "Perbarui informasi akun guru",
     color: "from-amber-50 to-orange-100",
     iconBg: "bg-amber-100",
-    iconColor: "text-amber-700",
     steps: [
       "Klik ikon profil pada bagian kanan atas dashboard.",
       "Pilih Edit Profil.",
-      "Ubah nama, pilih avatar, atau unggah foto sendiri.",
-      "Klik Simpan Perubahan untuk menyimpan profil.",
+      "Perbarui informasi profil yang ingin diubah.",
+      "Pilih avatar atau unggah foto profil sendiri jika tersedia.",
+      "Klik Simpan Perubahan untuk menyimpan informasi terbaru.",
+    ],
+  },
+  {
+    icon: "📖",
+    title: "Panduan Penggunaan",
+    subtitle: "Pelajari cara menggunakan fitur NEXORA",
+    color: "from-purple-50 to-fuchsia-100",
+    iconBg: "bg-purple-100",
+    steps: [
+      "Buka menu Panduan Penggunaan pada sidebar.",
+      "Pelajari petunjuk penggunaan fitur yang tersedia.",
+      "Pilih bagian panduan sesuai fitur yang ingin dipahami.",
+      "Ikuti langkah-langkah yang dijelaskan untuk menggunakan fitur NEXORA.",
+      "Gunakan halaman ini kembali apabila membutuhkan petunjuk penggunaan.",
+    ],
+  },
+  {
+    icon: "✉️",
+    title: "Kritik dan Saran",
+    subtitle: "Sampaikan masukan untuk pengembangan NEXORA",
+    color: "from-sky-50 to-blue-100",
+    iconBg: "bg-sky-100",
+    steps: [
+      "Buka menu Kritik dan Saran.",
+      "Isi formulir masukan yang tersedia.",
+      "Sampaikan kritik, saran, atau pengalaman selama menggunakan NEXORA.",
+      "Periksa kembali isi masukan sebelum mengirimkannya.",
+      "Kirim masukan sebagai bahan evaluasi dan pengembangan platform.",
+    ],
+  },
+  {
+    icon: "🌷",
+    title: "Tentang Pembuat",
+    subtitle: "Kenali pengembang di balik NEXORA",
+    color: "from-pink-50 to-rose-100",
+    iconBg: "bg-pink-100",
+    steps: [
+      "Buka menu Tentang Pembuat.",
+      "Lihat informasi mengenai pengembang NEXORA.",
+      "Kenali latar belakang dan informasi yang ditampilkan pada halaman tersebut.",
+      "Gunakan halaman ini untuk mengetahui lebih lanjut mengenai pengembangan NEXORA.",
+    ],
+  },
+  {
+    icon: "⚙️",
+    title: "Pengaturan",
+    subtitle: "Kelola pengaturan akun dan platform",
+    color: "from-slate-50 to-indigo-100",
+    iconBg: "bg-slate-100",
+    steps: [
+      "Buka menu Pengaturan pada sidebar guru.",
+      "Periksa pilihan pengaturan yang tersedia pada halaman tersebut.",
+      "Sesuaikan pengaturan sesuai kebutuhan apabila terdapat pilihan yang dapat diubah.",
+      "Simpan perubahan jika halaman menyediakan tombol penyimpanan.",
+      "Periksa kembali pengaturan setelah melakukan perubahan.",
     ],
   },
 ];
@@ -180,7 +295,7 @@ export default function TeacherGuidePage() {
 
             <p className="mt-3 text-sm leading-7 text-purple-50">
               Panduan ini membantu guru mengenali dan menggunakan
-              fitur-fitur NEXORA untuk mengelola pembelajaran fisika
+              seluruh fitur NEXORA untuk mengelola pembelajaran fisika
               tingkat SMA. Temukan petunjuk penggunaan setiap fitur
               dalam satu halaman.
             </p>
@@ -214,10 +329,12 @@ export default function TeacherGuidePage() {
                 Mengenal Fitur Pembelajaran
               </h2>
               <p className="mt-2 text-sm leading-7 text-slate-500">
-                Melalui NEXORA, guru dapat mengelola materi, membuat kuis,
-                memantau perkembangan siswa, memanfaatkan AI Feedback,
-                serta menggunakan berbagai fasilitas pembelajaran fisika.
-                Ikuti petunjuk berikut untuk mengenal setiap fitur.
+                NEXORA menyediakan berbagai fasilitas yang membantu guru
+                mengelola materi, tugas, kuis, refleksi, serta memantau
+                perkembangan belajar siswa. Guru juga dapat memanfaatkan
+                AI Feedback, simulasi fisika, kalkulator materi, dan
+                fasilitas pendukung pembelajaran lainnya. Ikuti petunjuk
+                berikut untuk mengenal setiap fitur.
               </p>
             </div>
           </div>
@@ -232,7 +349,8 @@ export default function TeacherGuidePage() {
             Petunjuk Penggunaan Fitur
           </h2>
           <p className="mt-1 text-xs text-slate-500">
-            Ikuti langkah-langkah berikut sesuai fitur yang ingin digunakan.
+            Terdapat {guideSections.length} panduan untuk seluruh menu pada
+            dashboard guru.
           </p>
         </section>
 
@@ -311,10 +429,12 @@ export default function TeacherGuidePage() {
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
-                "Pastikan materi dan kuis sudah disimpan sebelum dibagikan kepada siswa.",
-                "Periksa hasil pengerjaan kuis untuk mengetahui perkembangan belajar siswa.",
-                "Manfaatkan simulasi fisika untuk membantu menjelaskan konsep yang abstrak.",
-                "Perbarui materi secara berkala sesuai kebutuhan pembelajaran.",
+                "Pastikan materi, tugas, dan kuis sudah disimpan sebelum dibagikan kepada siswa.",
+                "Periksa hasil pengerjaan kuis dan tugas untuk mengetahui perkembangan belajar siswa.",
+                "Manfaatkan simulasi fisika dan kalkulator materi sebagai pendukung pembelajaran.",
+                "Baca refleksi siswa dan berikan umpan balik sesuai kebutuhan belajar mereka.",
+                "Gunakan data analitik dan AI Feedback sebagai bahan evaluasi pembelajaran.",
+                "Sampaikan kritik dan saran apabila terdapat hal yang perlu diperbaiki dari NEXORA.",
               ].map((tip, index) => (
                 <div
                   key={index}
@@ -346,7 +466,7 @@ export default function TeacherGuidePage() {
         <footer className="mt-12 pb-3">
           <div className="h-px bg-gradient-to-r from-transparent via-purple-200 to-transparent" />
           <p className="pt-5 text-center text-xs text-slate-400">
-            © {2026} NEXORA. Learning beyond boundaries.
+            © {new Date().getFullYear()} NEXORA. Learning beyond boundaries.
           </p>
         </footer>
       </section>

@@ -21,6 +21,12 @@ type MaterialProgress = {
   percentage: number;
 };
 
+type StudentReflection = {
+  id: number;
+  material_id: number;
+  reviewed_at: string | null;
+};
+
 const menuItems = [
   {
     icon: "📚",
@@ -43,6 +49,28 @@ const menuItems = [
     card: "from-pink-50 via-white to-rose-100",
     border: "border-pink-200",
     accent: "text-pink-700",
+  },
+  {
+    icon: "🪞",
+    title: "Refleksi Pembelajaran",
+    description: "Ceritakan pengalaman belajar dan pantau tanggapan guru.",
+    href: "/student/reflections",
+    color: "from-purple-500 to-fuchsia-400",
+    bg: "bg-purple-100",
+    card: "from-purple-50 via-white to-fuchsia-100",
+    border: "border-purple-200",
+    accent: "text-purple-700",
+  },
+  {
+    icon: "📋",
+    title: "Tugas",
+    description: "Lihat tugas dari guru dan kumpulkan hasil pengerjaanmu.",
+    href: "/student/assignments",
+    color: "from-blue-500 to-cyan-400",
+    bg: "bg-blue-100",
+    card: "from-blue-50 via-white to-cyan-100",
+    border: "border-blue-200",
+    accent: "text-blue-700",
   },
   {
     icon: "👨‍🎓",
@@ -143,6 +171,17 @@ const menuItems = [
     border: "border-teal-200",
     accent: "text-teal-700",
   },
+  {
+    icon: "🌷",
+    title: "Tentang Pembuat",
+    description: "Kenali sosok di balik pengembangan platform NEXORA.",
+    href: "/about-developer",
+    color: "from-pink-500 to-rose-400",
+    bg: "bg-pink-100",
+    card: "from-pink-50 via-white to-rose-100",
+    border: "border-pink-200",
+    accent: "text-pink-700",
+  },
 ];
 
 export default function StudentDashboard() {
@@ -153,6 +192,11 @@ export default function StudentDashboard() {
   const [quizCount, setQuizCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const [submittedReflections, setSubmittedReflections] = useState(0);
+  const [reviewedReflections, setReviewedReflections] = useState(0);
+  const [pendingReflections, setPendingReflections] = useState(0);
+  const [unreflectedMaterials, setUnreflectedMaterials] = useState(0);
 
   const [materialProgress, setMaterialProgress] =
     useState<MaterialProgress>({
@@ -186,14 +230,43 @@ export default function StudentDashboard() {
         setStudentName(profile.full_name);
       }
 
-      const [materialResult, quizResult] = await Promise.all([
-        supabase
-          .from("materials")
-          .select("id, title, description, subject, created_at")
-          .order("created_at", { ascending: false }),
+      const [materialResult, quizResult, reflectionResult] =
+        await Promise.all([
+          supabase
+            .from("materials")
+            .select("id, title, description, subject, created_at")
+            .order("created_at", { ascending: false }),
 
-        supabase.from("quizzes").select("id"),
-      ]);
+          supabase.from("quizzes").select("id"),
+
+          supabase
+            .from("student_reflections")
+            .select("id, material_id, reviewed_at")
+            .eq("student_id", user.id),
+        ]);
+
+      if (reflectionResult.error) {
+        console.error(
+          "Gagal mengambil refleksi siswa:",
+          reflectionResult.error
+        );
+        setSubmittedReflections(0);
+        setReviewedReflections(0);
+        setPendingReflections(0);
+      } else {
+        const reflectionRows =
+          (reflectionResult.data || []) as StudentReflection[];
+
+        setSubmittedReflections(reflectionRows.length);
+
+        setReviewedReflections(
+          reflectionRows.filter((item) => item.reviewed_at !== null).length
+        );
+
+        setPendingReflections(
+          reflectionRows.filter((item) => item.reviewed_at === null).length
+        );
+      }
 
       if (materialResult.error) {
         setErrorMessage(
@@ -201,6 +274,8 @@ export default function StudentDashboard() {
         );
 
         setMaterials([]);
+        setUnreflectedMaterials(0);
+
         setMaterialProgress({
           completed: 0,
           total: 0,
@@ -209,6 +284,21 @@ export default function StudentDashboard() {
       } else {
         const materialRows = (materialResult.data || []) as Material[];
         setMaterials(materialRows);
+
+        const reflectionRows = (reflectionResult.data ||
+          []) as StudentReflection[];
+
+        const reflectedMaterialIds = new Set(
+          reflectionRows.map((item) => item.material_id)
+        );
+
+        const notReflectedCount = materialRows.filter(
+          (item) => !reflectedMaterialIds.has(item.id)
+        ).length;
+
+        setUnreflectedMaterials(
+          reflectionResult.error ? 0 : notReflectedCount
+        );
 
         if (materialRows.length > 0) {
           const materialIds = materialRows.map((item) => item.id);
@@ -526,6 +616,89 @@ export default function StudentDashboard() {
             </div>
           </section>
 
+          {/* Ringkasan Refleksi Pembelajaran */}
+          <section className="mb-10">
+            <div className="relative overflow-hidden rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-100 via-white to-pink-100 p-6 sm:p-7 shadow-sm">
+              <div className="pointer-events-none absolute -right-8 -top-10 text-9xl opacity-[0.08]">
+                🪞
+              </div>
+
+              <div className="relative">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[1.5px] text-purple-600">
+                      Learning Reflection
+                    </p>
+                    <h2 className="text-xl font-extrabold text-slate-800 mt-1">
+                      Refleksi Pembelajaran
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-2 max-w-xl">
+                      Yuk, ceritakan hal yang sudah kamu pelajari, temukan,
+                      dan hal yang masih menjadi tantangan selama belajar.
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/student/reflections"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-500 px-5 py-3 text-sm font-extrabold text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"
+                  >
+                    Mulai Refleksi <span>→</span>
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+                  <div className="rounded-2xl border border-purple-100 bg-white/80 p-4">
+                    <p className="text-xs font-semibold text-slate-500">
+                      Sudah dikirim
+                    </p>
+                    <p className="text-2xl font-extrabold text-purple-700 mt-1 tabular-nums">
+                      {submittedReflections}
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Refleksi
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-amber-100 bg-white/80 p-4">
+                    <p className="text-xs font-semibold text-slate-500">
+                      Menunggu tinjauan
+                    </p>
+                    <p className="text-2xl font-extrabold text-amber-600 mt-1 tabular-nums">
+                      {pendingReflections}
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Belum ditinjau guru
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-emerald-100 bg-white/80 p-4">
+                    <p className="text-xs font-semibold text-slate-500">
+                      Sudah ditinjau
+                    </p>
+                    <p className="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">
+                      {reviewedReflections}
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Mendapat tinjauan guru
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-pink-100 bg-white/80 p-4">
+                    <p className="text-xs font-semibold text-slate-500">
+                      Belum direfleksikan
+                    </p>
+                    <p className="text-2xl font-extrabold text-pink-600 mt-1 tabular-nums">
+                      {unreflectedMaterials}
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Materi tersedia
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="mb-10">
             <div className="mb-5">
               <p className="text-xs font-bold uppercase tracking-[1.5px] text-purple-600">
@@ -564,6 +737,7 @@ export default function StudentDashboard() {
                     <p className="text-xs text-slate-600 mt-2 leading-relaxed min-h-[36px]">
                       {item.description}
                     </p>
+
                     {item.title === "Materi Pembelajaran" && (
                       <div className="mt-4">
                         <div className="flex items-center justify-between text-[11px] font-bold text-violet-700">
@@ -578,6 +752,28 @@ export default function StudentDashboard() {
                         </div>
                       </div>
                     )}
+
+                    {item.title === "Refleksi Pembelajaran" && (
+                      <div className="mt-4 grid grid-cols-2 gap-2">
+                        <div className="rounded-xl bg-white/80 border border-purple-100 p-3">
+                          <p className="text-[10px] text-slate-500 font-semibold">
+                            Sudah dikirim
+                          </p>
+                          <p className="text-lg font-extrabold text-purple-700">
+                            {submittedReflections}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-white/80 border border-purple-100 p-3">
+                          <p className="text-[10px] text-slate-500 font-semibold">
+                            Belum direfleksikan
+                          </p>
+                          <p className="text-lg font-extrabold text-fuchsia-700">
+                            {unreflectedMaterials}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     <div className={`flex items-center gap-2 mt-5 text-xs font-extrabold ${item.accent}`}>
                       Buka menu <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </div>

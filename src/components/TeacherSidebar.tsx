@@ -24,6 +24,20 @@ const menuItems = [
     active: "bg-blue-100 text-blue-700",
   },
   {
+    title: "Tugas",
+    icon: "📋",
+    href: "/teacher/assignments",
+    color: "from-orange-400 to-amber-400",
+    active: "bg-orange-100 text-orange-700",
+  },
+  {
+    title: "Refleksi Pembelajaran",
+    icon: "💭",
+    href: "/teacher/reflections",
+    color: "from-fuchsia-400 to-pink-500",
+    active: "bg-fuchsia-100 text-fuchsia-700",
+  },
+  {
     title: "Kelola Kuis",
     icon: "📝",
     href: "/teacher/quizzes",
@@ -92,6 +106,13 @@ const menuItems = [
     href: "/teacher/feedback",
     color: "from-fuchsia-400 to-pink-500",
     active: "bg-fuchsia-100 text-fuchsia-700",
+  },
+  {
+    title: "Tentang Pembuat",
+    icon: "👩‍💻",
+    href: "/about-developer",
+    color: "from-violet-400 to-purple-500",
+    active: "bg-violet-100 text-violet-700",
   },
   {
     title: "Pengaturan",

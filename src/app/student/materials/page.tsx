@@ -407,37 +407,39 @@ export default function StudentMaterialsPage() {
       ? Math.round((completedCount / totalLessons) * 100)
       : 0;
 
-  const openResource = (resource: Resource) => {
-    if (resource.file_url) {
-      window.open(resource.file_url, "_blank", "noopener,noreferrer");
-      return;
-    }
+      const openResource = (resource: Resource) => {
+    let url = resource.file_url;
 
-    if (resource.file_path) {
+    if (!url && resource.file_path) {
       const { data } = supabase.storage
-        .from("learning-resources")
+        .from("materials-files")
         .getPublicUrl(resource.file_path);
 
-      if (data.publicUrl) {
-        window.open(data.publicUrl, "_blank", "noopener,noreferrer");
-      }
+      url = data.publicUrl;
+    }
+
+    if (url) {
+      window.location.href = url;
+    } else {
+      setError("Sumber belajar belum memiliki tautan atau file yang valid.");
     }
   };
 
   const openAttachment = (attachment: Attachment) => {
-    if (attachment.file_url) {
-      window.open(attachment.file_url, "_blank", "noopener,noreferrer");
-      return;
-    }
+    let url = attachment.file_url;
 
-    if (attachment.file_path) {
+    if (!url && attachment.file_path) {
       const { data } = supabase.storage
-        .from("material-attachments")
+        .from("materials-files")
         .getPublicUrl(attachment.file_path);
 
-      if (data.publicUrl) {
-        window.open(data.publicUrl, "_blank", "noopener,noreferrer");
-      }
+      url = data.publicUrl;
+    }
+
+    if (url) {
+      window.location.href = url;
+    } else {
+      setError("Lampiran materi belum memiliki tautan atau file yang valid.");
     }
   };
 

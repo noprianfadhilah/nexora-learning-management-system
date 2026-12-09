@@ -26,6 +26,20 @@ const menuItems = [
     active: "bg-blue-100 text-blue-700",
   },
   {
+    title: "Tugas",
+    icon: "📋",
+    href: "/student/assignments",
+    color: "from-orange-400 to-amber-400",
+    active: "bg-orange-100 text-orange-700",
+  },
+  {
+    title: "Refleksi Pembelajaran",
+    icon: "💭",
+    href: "/student/reflections",
+    color: "from-fuchsia-400 to-pink-500",
+    active: "bg-fuchsia-100 text-fuchsia-700",
+  },
+  {
     title: "Kuis Pembelajaran",
     icon: "📝",
     href: "/student/quizzes",
@@ -94,6 +108,13 @@ const menuItems = [
     href: "/student/feedback",
     color: "from-fuchsia-400 to-pink-500",
     active: "bg-fuchsia-100 text-fuchsia-700",
+  },
+  {
+    title: "Tentang Pembuat",
+    icon: "👩‍💻",
+    href: "/about-developer",
+    color: "from-violet-400 to-purple-500",
+    active: "bg-violet-100 text-violet-700",
   },
   {
     title: "Pengaturan",
@@ -184,20 +205,19 @@ export default function StudentSidebar({
             <Link
               key={item.title}
               href={item.href}
+              aria-current={isActive ? "page" : undefined}
               className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-[13px] font-bold transition-all duration-200 ${
                 isActive
                   ? `${item.active} border-white shadow-[0_4px_12px_rgba(139,92,246,0.10)]`
                   : "border-transparent bg-white/45 text-slate-600 hover:border-white hover:bg-white/90 hover:text-violet-700 hover:shadow-sm"
               }`}
             >
-              {/* Garis aksen menu aktif */}
               {isActive && (
                 <span
                   className={`absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b ${item.color}`}
                 />
               )}
 
-              {/* Ikon berwarna */}
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base transition-all duration-200 ${
                   isActive

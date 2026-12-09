@@ -35,6 +35,28 @@ const menuItems = [
     accent: "text-violet-700",
   },
   {
+    icon: "📋",
+    title: "Tugas",
+    description: "Buat tugas dan periksa pengumpulan siswa",
+    href: "/teacher/assignments",
+    color: "from-orange-500 to-amber-400",
+    bg: "bg-orange-100",
+    card: "from-orange-50 via-white to-amber-100",
+    border: "border-orange-200",
+    accent: "text-orange-700",
+  },
+  {
+    icon: "💭",
+    title: "Refleksi Pembelajaran",
+    description: "Pantau refleksi dan perkembangan belajar siswa",
+    href: "/teacher/reflections",
+    color: "from-fuchsia-500 to-pink-400",
+    bg: "bg-fuchsia-100",
+    card: "from-fuchsia-50 via-white to-pink-100",
+    border: "border-fuchsia-200",
+    accent: "text-fuchsia-700",
+  },
+  {
     icon: "📝",
     title: "Kelola Kuis",
     description: "Buat dan kelola aktivitas kuis",
@@ -134,6 +156,17 @@ const menuItems = [
     accent: "text-rose-700",
   },
   {
+    icon: "👩‍💻",
+    title: "Tentang Pembuat",
+    description: "Kenali sosok di balik NEXORA",
+    href: "/about-developer",
+    color: "from-violet-500 to-purple-400",
+    bg: "bg-violet-100",
+    card: "from-violet-50 via-white to-purple-100",
+    border: "border-violet-200",
+    accent: "text-violet-700",
+  },
+  {
     icon: "⚙️",
     title: "Pengaturan",
     description: "Atur akun dan preferensi NEXORA",
@@ -201,6 +234,9 @@ export default function TeacherPage() {
   const [totalQuizzes, setTotalQuizzes] = useState(0);
   const [totalAttempts, setTotalAttempts] = useState(0);
 
+  const [totalReflections, setTotalReflections] = useState(0);
+  const [pendingReflections, setPendingReflections] = useState(0);
+
   useEffect(() => {
     loadTeacherData();
   }, []);
@@ -234,7 +270,13 @@ export default function TeacherPage() {
     setTeacherProfile(profile);
     setEditedName(profile.full_name || "");
 
-    const [students, materials, quizzes, attempts] = await Promise.all([
+    const [
+      students,
+      materials,
+      quizzes,
+      attempts,
+      teacherMaterials,
+    ] = await Promise.all([
       supabase
         .from("profiles")
         .select("*", { count: "exact", head: true })
@@ -253,12 +295,41 @@ export default function TeacherPage() {
       supabase
         .from("quiz_attempts")
         .select("*", { count: "exact", head: true }),
+
+      supabase
+        .from("materials")
+        .select("id")
+        .eq("teacher_id", user.id),
     ]);
 
     setTotalStudents(students.count || 0);
     setTotalMaterials(materials.count || 0);
     setTotalQuizzes(quizzes.count || 0);
     setTotalAttempts(attempts.count || 0);
+
+    // Mengambil refleksi dari materi yang dimiliki guru.
+    const materialIds = (teacherMaterials.data || []).map(
+      (material) => material.id
+    );
+
+    if (materialIds.length > 0) {
+      const { data: reflections, error: reflectionError } = await supabase
+        .from("student_reflections")
+        .select("id, reviewed_at")
+        .in("material_id", materialIds);
+
+      if (!reflectionError && reflections) {
+        const reviewedCount = reflections.filter(
+          (item) => item.reviewed_at
+        ).length;
+
+        setTotalReflections(reflections.length);
+        setPendingReflections(reflections.length - reviewedCount);
+      }
+    } else {
+      setTotalReflections(0);
+      setPendingReflections(0);
+    }
 
     setLoading(false);
   }
@@ -677,6 +748,18 @@ export default function TeacherPage() {
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed min-h-[36px]">
                     {item.description}
                   </p>
+
+                  {item.href === "/teacher/reflections" && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <span className="rounded-full bg-fuchsia-100 px-3 py-1 text-[10px] font-bold text-fuchsia-700">
+                        {totalReflections} refleksi masuk
+                      </span>
+
+                      <span className="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-bold text-orange-700">
+                        {pendingReflections} perlu ditinjau
+                      </span>
+                    </div>
+                  )}
 
                   <div className={`flex items-center gap-2 mt-5 text-xs font-extrabold ${item.accent}`}>
                     Buka menu{" "}

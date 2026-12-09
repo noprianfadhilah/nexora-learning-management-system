@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +11,7 @@ type Question = {
   option_b: string;
   option_c: string;
   option_d: string;
+  option_e: string;
   correct_answer: string;
   explanation: string;
   imageFile: File | null;
@@ -26,6 +26,7 @@ type SavedQuestion = {
   option_b: string;
   option_c: string;
   option_d: string;
+  option_e: string;
   correct_answer: string;
   explanation: string | null;
   image_url: string | null;
@@ -45,6 +46,7 @@ const newQuestion = (): Question => ({
   option_b: "",
   option_c: "",
   option_d: "",
+  option_e: "",
   correct_answer: "A",
   explanation: "",
   imageFile: null,
@@ -75,6 +77,7 @@ export default function TeacherQuizzesPage() {
 
   async function fetchQuizzes() {
     setLoading(true);
+    setError("");
 
     const { data, error: quizError } = await supabase
       .from("quizzes")
@@ -94,7 +97,7 @@ export default function TeacherQuizzesPage() {
       const { data: questionData, error: questionError } = await supabase
         .from("quiz_questions")
         .select(
-          "id, quiz_id, question, option_a, option_b, option_c, option_d, correct_answer, explanation, image_url"
+          "id, quiz_id, question, option_a, option_b, option_c, option_d, option_e, correct_answer, explanation, image_url"
         )
         .in("quiz_id", ids)
         .order("id", { ascending: true });
@@ -216,9 +219,12 @@ export default function TeacherQuizzesPage() {
         !q.option_a.trim() ||
         !q.option_b.trim() ||
         !q.option_c.trim() ||
-        !q.option_d.trim()
+        !q.option_d.trim() ||
+        !q.option_e.trim()
       ) {
-        setError(`Lengkapi pertanyaan dan pilihan jawaban pada soal ${i + 1}.`);
+        setError(
+          `Lengkapi pertanyaan dan pilihan jawaban A–E pada soal ${i + 1}.`
+        );
         return;
       }
     }
@@ -296,6 +302,7 @@ export default function TeacherQuizzesPage() {
           option_b: q.option_b.trim(),
           option_c: q.option_c.trim(),
           option_d: q.option_d.trim(),
+          option_e: q.option_e.trim(),
           correct_answer: q.correct_answer,
           explanation: q.explanation.trim(),
           image_url: imageUrl,
@@ -366,7 +373,9 @@ export default function TeacherQuizzesPage() {
         const marker = "/quiz-images/";
         const position = url.indexOf(marker);
         return position >= 0
-          ? decodeURIComponent(url.slice(position + marker.length).split("?")[0])
+          ? decodeURIComponent(
+              url.slice(position + marker.length).split("?")[0]
+            )
           : "";
       })
       .filter(Boolean);
@@ -402,13 +411,16 @@ export default function TeacherQuizzesPage() {
 
       <section className="min-h-screen min-w-0 p-4 sm:p-6 xl:p-9 md:ml-64">
         <div className="mx-auto max-w-[1500px]">
-
           {/* HERO */}
           <div className="relative mb-8 overflow-hidden rounded-[30px] bg-gradient-to-br from-[#6541c5] via-[#9460dc] to-[#f08db8] p-6 text-white shadow-xl shadow-purple-200/40 sm:p-8">
             <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-white/10" />
-            <div className="pointer-events-none absolute right-12 top-8 text-4xl opacity-30">✦</div>
-            <div className="pointer-events-none absolute bottom-8 right-20 text-2xl opacity-30">✧</div>
+            <div className="pointer-events-none absolute right-12 top-8 text-4xl opacity-30">
+              ✦
+            </div>
+            <div className="pointer-events-none absolute bottom-8 right-20 text-2xl opacity-30">
+              ✧
+            </div>
 
             <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
@@ -619,17 +631,25 @@ export default function TeacherQuizzesPage() {
                         )}
                       </div>
 
-                      {/* PILIHAN JAWABAN */}
+                      {/* PILIHAN JAWABAN A-E */}
                       <div className="grid gap-4 md:grid-cols-2">
                         {(
-                          ["option_a", "option_b", "option_c", "option_d"] as const
+                          [
+                            "option_a",
+                            "option_b",
+                            "option_c",
+                            "option_d",
+                            "option_e",
+                          ] as const
                         ).map((field, optionIndex) => {
                           const letter = String.fromCharCode(65 + optionIndex);
+
                           const optionColors = [
                             "border-[#cbb8f2] bg-[#f8f4ff]",
                             "border-[#f2c4d9] bg-[#fff5f9]",
                             "border-[#b9d9f5] bg-[#f2f9ff]",
                             "border-[#bce8dc] bg-[#f1fbf7]",
+                            "border-[#f5d7a8] bg-[#fffaf0]",
                           ];
 
                           return (
@@ -664,7 +684,11 @@ export default function TeacherQuizzesPage() {
                         <select
                           value={q.correct_answer}
                           onChange={(e) =>
-                            updateQuestion(index, "correct_answer", e.target.value)
+                            updateQuestion(
+                              index,
+                              "correct_answer",
+                              e.target.value
+                            )
                           }
                           className="w-full rounded-2xl border border-[#e9e1f5] bg-white p-4 text-sm font-semibold text-[#30264b] outline-none transition focus:border-[#a78bdf] focus:ring-4 focus:ring-purple-100"
                         >
@@ -672,6 +696,7 @@ export default function TeacherQuizzesPage() {
                           <option value="B">B</option>
                           <option value="C">C</option>
                           <option value="D">D</option>
+                          <option value="E">E</option>
                         </select>
                       </div>
 
