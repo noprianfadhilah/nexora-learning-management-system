@@ -177,11 +177,11 @@ NEXORA dikembangkan oleh:
 <h3 align="center">Noprian Fadhilah</h3>
 
 <p align="center">
-  <strong>Founder & Developer</strong>
+  <strong>Mahasiswa Pendidikan Fisika Universitas Sriwijaya</strong>
 </p>
 
 <p align="center">
-  Pengembangan Pendidikan Fisika melalui Teknologi Digital
+  Pengembangan Pembelajaran Fisika melalui Teknologi Digital
 </p>
 
 <p align="center">
