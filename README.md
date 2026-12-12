@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 📚 NEXORA
+### Sistem Manajemen Pembelajaran Fisika
 
-First, run the development server:
+<p align="center">
+  <strong>Platform Pembelajaran Digital Interaktif untuk Pendidikan Fisika SMA</strong>
+</p>
+
+<p align="center">
+  Belajar Fisika Lebih Interaktif, Eksploratif, dan Menyenangkan.
+</p>
+
+---
+
+## 🌟 Tentang NEXORA
+
+**NEXORA (Physics Learning Management System)** merupakan platform pembelajaran berbasis web yang dirancang untuk mendukung proses pembelajaran Fisika di jenjang Sekolah Menengah Atas (SMA).
+
+NEXORA menghadirkan lingkungan pembelajaran digital yang terintegrasi, memungkinkan siswa mengakses materi pembelajaran, mengerjakan kuis, mengeksplorasi simulasi Fisika, berdiskusi, serta memantau perkembangan belajar.
+
+Platform ini juga menyediakan berbagai fitur bagi guru untuk mengelola materi, evaluasi pembelajaran, aktivitas siswa, dan interaksi pembelajaran.
+
+## ✨ Fitur Utama
+
+| Fitur | Deskripsi |
+|---|---|
+| 📖 Materi Pembelajaran | Mengakses materi dan sumber belajar Fisika secara terstruktur. |
+| 📝 Kuis Interaktif | Mengerjakan evaluasi dengan penilaian dan umpan balik otomatis. |
+| 🤖 AI Feedback | Memperoleh umpan balik berbantuan kecerdasan buatan. |
+| 💬 Ruang Diskusi | Berdiskusi dan bertukar pemahaman mengenai konsep Fisika. |
+| 🎥 Live Learning | Mengikuti pembelajaran secara langsung. |
+| ⚡ Simulasi Fisika | Mengeksplorasi konsep Fisika melalui simulasi interaktif. |
+| 🧮 Kalkulator Fisika | Membantu perhitungan berbagai besaran Fisika. |
+| 📊 Analitik Pembelajaran | Memantau perkembangan dan hasil belajar siswa. |
+| 📌 Penugasan | Mengelola dan menyelesaikan tugas pembelajaran. |
+
+## 🛠️ Teknologi yang Digunakan
+
+- **Framework:** Next.js
+- **Bahasa Pemrograman:** TypeScript
+- **Styling:** Tailwind CSS
+- **Database dan Autentikasi:** Supabase
+- **Deployment:** Vercel
+- **Integrasi AI:** OpenAI API
+
+## 🖥️ Tampilan Aplikasi
+
+Berikut merupakan dokumentasi tampilan antarmuka NEXORA.
+
+<!-- Tambahkan screenshot aplikasi NEXORA di sini -->
+
+## 👥 Tim Pengembang
+
+NEXORA dikembangkan secara kolaboratif oleh tim pengembang dengan pembagian peran sebagai berikut.
+
+<!-- CONTRIBUTORS:START -->
+<!-- CONTRIBUTORS:END -->
+
+## 🎯 Tujuan Pengembangan
+
+- Menyediakan lingkungan pembelajaran Fisika digital yang mudah diakses.
+- Mendukung pembelajaran yang interaktif dan berpusat pada siswa.
+- Membantu guru dalam mengelola kegiatan pembelajaran.
+- Mendorong eksplorasi konsep Fisika melalui pemanfaatan teknologi digital.
+
+## 🚀 Panduan Instalasi
+
+Untuk menjalankan NEXORA secara lokal, ikuti langkah berikut.
+
+**1. Clone repository**
+
+```bash
+git clone https://github.com/noprianfadhilah/nexora-learning-management-system.git
+```
+
+**2. Masuk ke direktori proyek**
+
+```bash
+cd nexora-learning-management-system
+```
+
+**3. Instal seluruh dependensi**
+
+```bash
+npm install
+```
+
+**4. Konfigurasi environment variables**
+
+Buat file `.env.local`, kemudian masukkan konfigurasi Supabase:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_key
+OPENAI_API_KEY=your_openai_api_key
+```
+
+**5. Jalankan aplikasi**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000 melalui browser untuk mengakses aplikasi.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📌 Informasi Proyek
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Nama Proyek:** NEXORA
+- **Kategori:** Teknologi Pendidikan
+- **Bidang:** Pendidikan Fisika
+- **Jenjang:** Sekolah Menengah Atas (SMA)
+- **Pengguna Sasaran:** Guru dan Siswa
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center">
+  <strong>NEXORA — Eksplorasi Fisika, Wujudkan Pembelajaran Bermakna.</strong>
+</p>
