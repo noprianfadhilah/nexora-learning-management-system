@@ -49,12 +49,25 @@ Berikut merupakan dokumentasi tampilan antarmuka NEXORA.
 
 <!-- Tambahkan screenshot aplikasi NEXORA di sini -->
 
-## 👥 Tim Pengembang
 
-NEXORA dikembangkan secara kolaboratif oleh tim pengembang dengan pembagian peran sebagai berikut.
+## 👨‍💻 Pengembang NEXORA
 
-<!-- CONTRIBUTORS:START -->
-<!-- CONTRIBUTORS:END -->
+NEXORA dikembangkan oleh seorang pengembang yang memiliki ketertarikan pada bidang teknologi pendidikan, desain antarmuka, dan pengembangan sistem pembelajaran digital, khususnya dalam pendidikan Fisika.
+
+<div align="center">
+
+  <img src="https://github.com/noprianfadhilah.png" width="130" alt="Noprian Fadhilah"/>
+
+  <h3>Noprian Fadhilah</h3>
+
+  <p><strong>Founder & Developer</strong></p>
+
+  <a href="https://github.com/noprianfadhilah">
+    GitHub Profile
+  </a>
+
+</div>
+
 
 ## 🎯 Tujuan Pengembangan
 
