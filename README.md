@@ -1,148 +1,288 @@
-# ✦ NEXORA
+&#x20;\<div align="center">
 
-### Physics Learning Management System
+# ✦ N E X O R A
 
-<p align="center">
-  <img src="https://img.shields.io/badge/NEXORA-Physics%20LMS-7955C8?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/EDUCATION-DIGITAL-F08DB8?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/STATUS-ONLINE-8BCEB5?style=for-the-badge" />
-</p>
+### PHYSICS LEARNING MANAGEMENT SYSTEM
 
-<p align="center">
-  <strong>Explore Physics. Experience Learning. Empower Understanding.</strong>
-</p>
+\<img src="[https://img.shields.io/badge/PHYSICS-LEARNING-7955C8?style=for-the-badge&labelColor=211A35](https://img.shields.io/badge/PHYSICS-LEARNING-7955C8?style=for-the-badge\&labelColor=211A35)" />
+\<img src="[https://img.shields.io/badge/EDUCATION-TECHNOLOGY-F08DB8?style=for-the-badge&labelColor=211A35](https://img.shields.io/badge/EDUCATION-TECHNOLOGY-F08DB8?style=for-the-badge\&labelColor=211A35)" />
+\<img src="[https://img.shields.io/badge/NEXT.JS-16-000000?style=for-the-badge&labelColor=211A35](https://img.shields.io/badge/NEXT.JS-16-000000?style=for-the-badge\&labelColor=211A35)" />
 
-<p align="center">
-  Menghadirkan pengalaman belajar Fisika yang lebih interaktif melalui perpaduan teknologi, eksplorasi, dan pembelajaran digital.
-</p>
+\<br />
+
+**Explore Physics. Experience Learning. Empower Understanding.**
+
+An interactive digital learning space designed to make Physics more engaging, accessible, and meaningful.
+
+\<br />
+
+\<a href="[https://nexora-lms-two.vercel.app/](https://nexora-lms-two.vercel.app/)">
+&#x20; \<img src="[https://img.shields.io/badge/✦%20EXPLORE%20NEXORA-7955C8?style=for-the-badge](https://img.shields.io/badge/✦%20EXPLORE%20NEXORA-7955C8?style=for-the-badge)" />
+\</a>
+\<a href="#-features">
+&#x20; \<img src="[https://img.shields.io/badge/EXPLORE%20FEATURES-F08DB8?style=for-the-badge](https://img.shields.io/badge/EXPLORE%20FEATURES-F08DB8?style=for-the-badge)" />
+\</a>
+
+\</div>
 
 ---
 
-## ✧ ABOUT NEXORA
+\<div align="center">
 
-**NEXORA** merupakan *Physics Learning Management System* berbasis web yang menghadirkan ekosistem pembelajaran digital untuk mata pelajaran Fisika pada jenjang Sekolah Menengah Atas (SMA).
+## ✧ BEYOND THE CLASSROOM
 
-Dirancang dengan mengintegrasikan pengelolaan pembelajaran, evaluasi, simulasi, dan teknologi kecerdasan buatan, NEXORA menjadi ruang digital yang mendukung interaksi antara guru dan siswa dalam proses pembelajaran.
+**A New Way to Experience Physics.**
 
-Tidak hanya menyediakan akses terhadap materi pembelajaran, NEXORA juga menghadirkan pengalaman belajar yang memungkinkan siswa mengeksplorasi konsep Fisika, mengukur pemahaman, serta memantau perkembangan belajar melalui satu platform terintegrasi.
+\</div>
 
-> *Making Physics more accessible, interactive, and meaningful.*
+NEXORA merupakan *Physics Learning Management System* berbasis web yang dirancang untuk menghadirkan pengalaman pembelajaran Fisika SMA melalui teknologi digital.
 
-## ✧ LEARNING EXPERIENCE
+Menggabungkan pengelolaan materi, evaluasi pembelajaran, simulasi, diskusi, dan kecerdasan buatan dalam satu ekosistem yang terintegrasi.
 
-NEXORA menghadirkan dua ruang pembelajaran dengan kebutuhan dan pengalaman yang berbeda.
+Bukan hanya tentang mempelajari teori, tetapi juga tentang mengeksplorasi, memahami, dan menghubungkan konsep Fisika dengan pengalaman belajar yang lebih interaktif.
 
-### 01. Teacher Workspace
+\<div align="center">
 
-Ruang kerja digital yang membantu guru mengelola dan memantau aktivitas pembelajaran.
+|       LEARN      |       EXPLORE      |      UNDERSTAND      |
+| :--------------: | :----------------: | :------------------: |
+| Digital Learning | Physics Simulation | AI-Assisted Feedback |
 
-- **Learning Management** — Mengelola materi dan sumber belajar.
-- **Quiz Management** — Membuat dan mengelola kuis pembelajaran.
-- **Student Management** — Mengakses dan mengelola data siswa.
-- **Learning Analytics** — Memantau aktivitas dan hasil belajar.
-- **AI Feedback** — Mendukung pemberian umpan balik pembelajaran.
-- **Discussion & Live Learning** — Memfasilitasi interaksi pembelajaran.
-- **Physics Tools** — Mengakses simulasi dan kalkulator Fisika.
+\</div>
 
-### 02. Student Workspace
+---
 
-Ruang belajar interaktif yang dirancang untuk mendukung eksplorasi dan pemahaman konsep Fisika.
+\<div align="center">
 
-- **Learning Materials** — Mengakses materi dan sumber belajar.
-- **Interactive Quizzes** — Mengikuti evaluasi dan latihan pemahaman.
-- **Learning Results** — Melihat hasil evaluasi pembelajaran.
-- **AI Feedback** — Memperoleh umpan balik berbantuan AI.
-- **Discussion Room** — Berinteraksi dan berdiskusi.
-- **Live Learning** — Mengikuti sesi pembelajaran langsung.
-- **Physics Simulation** — Mengeksplorasi konsep melalui simulasi.
-- **Physics Calculator** — Membantu perhitungan besaran Fisika.
+## ✧ TWO WORKSPACES. ONE LEARNING ECOSYSTEM.
 
-## ✧ FEATURES & CAPABILITIES
+Different experiences, connected in one platform.
 
-| Feature | Description |
-| :--- | :--- |
-| 📚 Learning Materials | Pengelolaan materi, bab, subbab, dan sumber belajar digital. |
-| 📝 Quiz & Assessment | Evaluasi pembelajaran dengan penilaian otomatis. |
-| 🤖 AI Feedback | Umpan balik berbantuan kecerdasan buatan. |
-| 💬 Discussion Room | Ruang diskusi untuk interaksi guru dan siswa. |
-| 🎥 Live Learning | Pembelajaran langsung melalui integrasi Jitsi. |
-| ⚡ Physics Simulation | Eksplorasi konsep melalui simulasi Fisika. |
-| 🧮 Physics Calculator | Perhitungan Hukum Ohm, rangkaian seri-paralel, energi, dan daya listrik. |
-| 📊 Learning Analytics | Pemantauan aktivitas dan perkembangan pembelajaran. |
-| 👤 Profile Management | Pengelolaan profil pengguna sesuai peran. |
+\</div>
 
-## ✧ APPLICATION PREVIEW
+\<table> \<tr> \<td width="50%" valign="top">
 
-Berikut merupakan beberapa tampilan antarmuka NEXORA.
+\<div align="center">
 
-### Dashboard
+### 🎓 TEACHER WORKSPACE
 
-<!-- Tambahkan screenshot dashboard NEXORA di sini -->
+*Manage. Guide. Inspire.*
 
-### Teacher Workspace
+\</div>
 
-<!-- Tambahkan screenshot dashboard guru di sini -->
+Ruang kerja guru untuk mengelola pembelajaran dan memantau perkembangan siswa.
 
-### Student Workspace
+- 📚 Learning Materials
+- 📝 Quiz Management
+- 👥 Student Management
+- 📊 Learning Analytics
+- 🤖 AI Feedback
+- 💬 Discussion Room
+- 🎥 Live Learning
+- ⚡ Physics Tools
 
-<!-- Tambahkan screenshot dashboard siswa di sini -->
+\</td>
+\<td width="50%" valign="top">
 
-### Learning Experience
+\<div align="center">
 
-<!-- Tambahkan screenshot materi, kuis, atau simulasi di sini -->
+### 🎯 STUDENT WORKSPACE
 
-## ✧ TECHNOLOGY STACK
+*Learn. Discover. Grow.*
 
-NEXORA dikembangkan menggunakan teknologi web modern untuk menghadirkan pengalaman pembelajaran digital yang responsif dan terintegrasi.
+\</div>
 
-| Technology | Utilization |
-| :--- | :--- |
-| Next.js | Framework pengembangan aplikasi web |
-| TypeScript | Pengembangan kode yang terstruktur |
-| Tailwind CSS | Styling dan desain antarmuka |
-| Supabase | Database, autentikasi, dan penyimpanan |
-| OpenAI API | Integrasi fitur AI Feedback |
-| Jitsi | Integrasi pembelajaran langsung |
-| Vercel | Deployment aplikasi |
+Ruang belajar siswa untuk mengeksplorasi materi dan mengembangkan pemahaman Fisika.
 
-## ✧ DESIGN DIRECTION
+- 📖 Digital Learning Materials
+- 📝 Interactive Quizzes
+- 📈 Learning Results
+- 🤖 AI Feedback
+- 💬 Discussion Room
+- 🎥 Live Learning
+- ⚡ Physics Simulation
+- 🧮 Physics Calculator
 
-Antarmuka NEXORA mengusung pendekatan *modern, interactive, and user-centered design*.
+\</td> \</tr> \</table>
 
-Identitas visualnya memadukan warna pastel dengan dominasi ungu, pink, dan biru untuk menciptakan pengalaman digital yang konsisten, nyaman, dan menarik.
+---
 
-Beberapa prinsip desain yang diterapkan:
+\<div align="center">
 
-- **Visual Consistency** — Konsistensi elemen visual pada setiap halaman.
-- **User-Centered Experience** — Antarmuka disesuaikan dengan kebutuhan guru dan siswa.
-- **Intuitive Navigation** — Navigasi yang jelas dan mudah digunakan.
-- **Responsive Interface** — Mendukung penggunaan melalui berbagai ukuran layar.
+## ✧ FEATURES THAT MAKE LEARNING DIFFERENT
+
+Designed to support a more connected Physics learning experience.
+
+\</div>
+
+\<table> \<tr> \<td width="50%" valign="top">
+
+### 📚 Learning Management
+
+Pengelolaan materi pembelajaran, bab, subbab, dan sumber belajar digital.
+
+\</td> \<td width="50%" valign="top">
+
+### 📝 Quiz & Assessment
+
+Evaluasi pembelajaran dengan sistem penilaian otomatis.
+
+\</td> \</tr> \<tr> \<td width="50%" valign="top">
+
+### 🤖 AI Feedback
+
+Umpan balik berbantuan kecerdasan buatan untuk mendukung proses belajar.
+
+\</td>
+\<td width="50%" valign="top">
+
+### 💬 Discussion Room
+
+Ruang interaksi dan diskusi antara guru dan siswa.
+
+\</td> \</tr> \<tr> \<td width="50%" valign="top">
+
+### 🎥 Live Learning
+
+Pembelajaran langsung melalui integrasi Jitsi.
+
+\</td>
+\<td width="50%" valign="top">
+
+### ⚡ Physics Simulation
+
+Eksplorasi konsep Fisika melalui pengalaman simulasi interaktif.
+
+\</td> \</tr> \<tr> \<td width="50%" valign="top">
+
+### 🧮 Physics Calculator
+
+Perhitungan Hukum Ohm, rangkaian seri-paralel, energi, dan daya listrik.
+
+\</td>
+\<td width="50%" valign="top">
+
+### 📊 Learning Analytics
+
+Pemantauan aktivitas dan perkembangan pembelajaran.
+
+\</td> \</tr> \</table>
+
+---
+
+\<div align="center">
+
+## ✧ THE INTERFACE
+
+A closer look at the NEXORA experience.
+
+\</div>
+
+> Ganti gambar sementara berikut dengan screenshot asli NEXORA.
+
+\<table>
+\<tr>
+\<td width="50%">
+
+**01 — Main Dashboard**
+
+\<img src="[https://placehold.co/700x400/eee8ff/7955c8?text=NEXORA+Dashboard](https://placehold.co/700x400/eee8ff/7955c8?text=NEXORA+Dashboard)" width="100%" />
+
+\</td> \<td width="50%">
+
+**02 — Teacher Workspace**
+
+\<img src="[https://placehold.co/700x400/ffeaf3/c45b91?text=Teacher+Workspace](https://placehold.co/700x400/ffeaf3/c45b91?text=Teacher+Workspace)" width="100%" />
+
+\</td> \</tr> \<tr> \<td width="50%">
+
+**03 — Student Workspace**
+
+\<img src="[https://placehold.co/700x400/e7f4ff/4d8dbd?text=Student+Workspace](https://placehold.co/700x400/e7f4ff/4d8dbd?text=Student+Workspace)" width="100%" />
+
+\</td>
+\<td width="50%">
+
+**04 — Physics Learning**
+
+\<img src="[https://placehold.co/700x400/f0eaff/7955c8?text=Physics+Learning](https://placehold.co/700x400/f0eaff/7955c8?text=Physics+Learning)" width="100%" />
+
+\</td> \</tr> \</table>
+
+---
+
+\<div align="center">
+
+## ✧ BUILT WITH
+
+The technology behind the experience.
+
+\<br />
+
+\<img src="[https://skillicons.dev/icons?i=nextjs,typescript,tailwind,supabase,vercel](https://skillicons.dev/icons?i=nextjs,typescript,tailwind,supabase,vercel)" />
+
+\</div>
+
+|  TECHNOLOGY  | ROLE                              |
+| :----------: | :-------------------------------- |
+|    Next.js   | Web application framework         |
+|  TypeScript  | Type-safe development             |
+| Tailwind CSS | Interface styling                 |
+|   Supabase   | Database, authentication, storage |
+|  OpenAI API  | AI Feedback integration           |
+|     Jitsi    | Live learning integration         |
+|    Vercel    | Application deployment            |
+
+---
+
+\<div align="center">
+
+## ✧ DESIGN PHILOSOPHY
+
+**Modern Interface. Meaningful Experience.**
+
+\</div>
+
+NEXORA mengusung pendekatan *modern, interactive, and user-centered design* dengan identitas visual yang memadukan warna pastel.
+
+| VISUAL ELEMENT   | DESIGN DIRECTION           |
+| :--------------- | :------------------------- |
+| Primary Color    | Purple & Lavender          |
+| Secondary Color  | Soft Pink                  |
+| Supporting Color | Light Blue                 |
+| Interface        | Clean, Modern & Responsive |
+| Experience       | Intuitive & User-Centered  |
+
+---
+
+\<div align="center">
 
 ## ✧ GETTING STARTED
 
-Ingin menjalankan NEXORA secara lokal? Ikuti langkah berikut.
+Want to explore NEXORA locally?
 
-### 1. Clone Repository
+\</div>
+
+**01. Clone the repository**
 
 ```bash
 git clone https://github.com/noprianfadhilah/nexora-learning-management-system.git
 ```
 
-### 2. Masuk ke direktori aplikasi
+**02. Navigate to the directory**
 
 ```bash
 cd nexora-learning-management-system
 ```
 
-### 3. Install dependencies
+**03. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Konfigurasi environment variables
+**04. Configure environment variables**
 
-Buat file `.env.local` pada direktori utama aplikasi.
+Buat file `.env.local` di direktori utama.
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
@@ -150,50 +290,34 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_key
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-Sesuaikan konfigurasi dengan kredensial layanan yang digunakan.
+Sesuaikan nilai environment dengan kredensial layanan yang digunakan.
 
-### 5. Jalankan aplikasi
+**05. Run the application**
 
 ```bash
 npm run dev
 ```
 
-Buka browser dan akses:
-
-```text
-http://localhost:3000
-```
-
-## ✧ DEVELOPER
-
-### Meet the Creator
-
-NEXORA dikembangkan oleh:
-
-<p align="center">
-  <img src="https://github.com/noprianfadhilah.png" width="125" alt="Noprian Fadhilah" />
-</p>
-
-<h3 align="center">Noprian Fadhilah</h3>
-
-<p align="center">
-  <strong>Mahasiswa Pendidikan Fisika Universitas Sriwijaya</strong>
-</p>
-
-<p align="center">
-  Pengembangan Pembelajaran Fisika melalui Teknologi Digital
-</p>
-
-<p align="center">
-  <a href="https://github.com/noprianfadhilah">GitHub Profile</a>
-</p>
+Open `http://localhost:3000` in your browser.
 
 ---
 
-<p align="center">
-  <strong>NEXORA</strong>
-  <br />
-  <i>Explore Physics, Empower Learning.</i>
-  <br /><br />
-  Made with creativity and technology.
-</p>
+\<div align="center">
+
+## ✧ MEET THE CREATOR
+
+\<img src="[https://github.com/noprianfadhilah.png](https://github.com/noprianfadhilah.png)" width="130" />
+
+### Noprian Fadhilah
+
+**Mahasiswa Pendidikan Fisika Universitas Sriwijaya**
+
+Exploring the intersection of Physics Learning, Technology, and Digital Creativity.
+
+\<br />
+
+\<a href="[https://github.com/noprianfadhilah](https://github.com/noprianfadhilah)">
+&#x20; \<img src="[https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
+\</a>
+
+\<br />
