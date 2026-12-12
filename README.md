@@ -2,19 +2,19 @@
 
 ### Physics Learning Management System
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/NEXORA-Physics%20LMS-7955C8?style=for-the-badge](https://img.shields.io/badge/NEXORA-Physics%20LMS-7955C8?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/EDUCATION-DIGITAL-F08DB8?style=for-the-badge](https://img.shields.io/badge/EDUCATION-DIGITAL-F08DB8?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/STATUS-ONLINE-8BCEB5?style=for-the-badge](https://img.shields.io/badge/STATUS-ONLINE-8BCEB5?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/NEXORA-Physics%20LMS-7955C8?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/EDUCATION-DIGITAL-F08DB8?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/STATUS-ONLINE-8BCEB5?style=for-the-badge" />
+</p>
 
-\<p align="center">
-&#x20; \<strong>Explore Physics. Experience Learning. Empower Understanding.\</strong>
-\</p>
+<p align="center">
+  <strong>Explore Physics. Experience Learning. Empower Understanding.</strong>
+</p>
 
-\<p align="center">
-&#x20; Menghadirkan pengalaman belajar Fisika yang lebih interaktif melalui perpaduan teknologi, eksplorasi, dan pembelajaran digital.
-\</p>
+<p align="center">
+  Menghadirkan pengalaman belajar Fisika yang lebih interaktif melalui perpaduan teknologi, eksplorasi, dan pembelajaran digital.
+</p>
 
 ---
 
@@ -59,17 +59,17 @@ Ruang belajar interaktif yang dirancang untuk mendukung eksplorasi dan pemahaman
 
 ## ✧ FEATURES & CAPABILITIES
 
-| Feature               | Description                                                              |
-| :-------------------- | :----------------------------------------------------------------------- |
-| 📚 Learning Materials | Pengelolaan materi, bab, subbab, dan sumber belajar digital.             |
-| 📝 Quiz & Assessment  | Evaluasi pembelajaran dengan penilaian otomatis.                         |
-| 🤖 AI Feedback        | Umpan balik berbantuan kecerdasan buatan.                                |
-| 💬 Discussion Room    | Ruang diskusi untuk interaksi guru dan siswa.                            |
-| 🎥 Live Learning      | Pembelajaran langsung melalui integrasi Jitsi.                           |
-| ⚡ Physics Simulation  | Eksplorasi konsep melalui simulasi Fisika.                               |
+| Feature | Description |
+| :--- | :--- |
+| 📚 Learning Materials | Pengelolaan materi, bab, subbab, dan sumber belajar digital. |
+| 📝 Quiz & Assessment | Evaluasi pembelajaran dengan penilaian otomatis. |
+| 🤖 AI Feedback | Umpan balik berbantuan kecerdasan buatan. |
+| 💬 Discussion Room | Ruang diskusi untuk interaksi guru dan siswa. |
+| 🎥 Live Learning | Pembelajaran langsung melalui integrasi Jitsi. |
+| ⚡ Physics Simulation | Eksplorasi konsep melalui simulasi Fisika. |
 | 🧮 Physics Calculator | Perhitungan Hukum Ohm, rangkaian seri-paralel, energi, dan daya listrik. |
-| 📊 Learning Analytics | Pemantauan aktivitas dan perkembangan pembelajaran.                      |
-| 👤 Profile Management | Pengelolaan profil pengguna sesuai peran.                                |
+| 📊 Learning Analytics | Pemantauan aktivitas dan perkembangan pembelajaran. |
+| 👤 Profile Management | Pengelolaan profil pengguna sesuai peran. |
 
 ## ✧ APPLICATION PREVIEW
 
@@ -77,109 +77,6 @@ Berikut merupakan beberapa tampilan antarmuka NEXORA.
 
 ### Dashboard
 
-\<!-- Tambahkan screenshot dashboard NEXORA di sini -->
+<!-- Tambahkan screenshot dashboard NEXORA di sini -->
 
-### Teacher Workspace
-
-\<!-- Tambahkan screenshot dashboard guru di sini -->
-
-### Student Workspace
-
-\<!-- Tambahkan screenshot dashboard siswa di sini -->
-
-### Learning Experience
-
-\<!-- Tambahkan screenshot materi, kuis, atau simulasi di sini -->
-
-## ✧ TECHNOLOGY STACK
-
-NEXORA dikembangkan menggunakan teknologi web modern untuk menghadirkan pengalaman pembelajaran digital yang responsif dan terintegrasi.
-
-| Technology   | Utilization                            |
-| :----------- | :------------------------------------- |
-| Next.js      | Framework pengembangan aplikasi web    |
-| TypeScript   | Pengembangan kode yang terstruktur     |
-| Tailwind CSS | Styling dan desain antarmuka           |
-| Supabase     | Database, autentikasi, dan penyimpanan |
-| OpenAI API   | Integrasi fitur AI Feedback            |
-| Jitsi        | Integrasi pembelajaran langsung        |
-| Vercel       | Deployment aplikasi                    |
-
-## ✧ DESIGN DIRECTION
-
-Antarmuka NEXORA mengusung pendekatan *modern, interactive, and user-centered design*.
-
-Identitas visualnya memadukan warna pastel dengan dominasi ungu, pink, dan biru untuk menciptakan pengalaman digital yang konsisten, nyaman, dan menarik.
-
-Beberapa prinsip desain yang diterapkan:
-
-- **Visual Consistency** — Konsistensi elemen visual pada setiap halaman.
-- **User-Centered Experience** — Antarmuka disesuaikan dengan kebutuhan guru dan siswa.
-- **Intuitive Navigation** — Navigasi yang jelas dan mudah digunakan.
-- **Responsive Interface** — Mendukung penggunaan melalui berbagai ukuran layar.
-
-## ✧ GETTING STARTED
-
-Ingin menjalankan NEXORA secara lokal? Ikuti langkah berikut.
-
-**1. Clone Repository**
-
-```bash
-git clone https://github.com/rianfadhilah255-beep/nexora-lms.git
-```
-
-**2. Masuk ke direktori aplikasi**
-
-```bash
-cd nexora-lms
-```
-
-**3. Install dependencies**
-
-```bash
-npm install
-```
-
-**4. Konfigurasi environment variables**
-
-Buat file `.env.local` pada direktori utama aplikasi.
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_key
-OPENAI_API_KEY=your_openai_api_key
-```
-
-Sesuaikan konfigurasi dengan kredensial layanan yang digunakan.
-
-**5. Jalankan aplikasi**
-
-```bash
-npm run dev
-```
-
-Buka browser dan akses:
-
-```text
-http://localhost:3000
-```
-
-## ✧ DEVELOPER
-
-### Meet the Creator
-
-NEXORA dikembangkan oleh:
-
-\<p align="center">   \<img src="[https://github.com/rianfadhilah255-beep.png](https://github.com/rianfadhilah255-beep.png)" width="125" alt="Noprian Fadhilah"/> \</p>
-
-\<h3 align="center">Noprian Fadhilah\</h3>
-
-\<p align="center">   \<strong>Founder & Developer\</strong> \</p>
-
-\<p align="center">   Pengembangan Pendidikan Fisika melalui Teknologi Digital \</p>
-
-\<p align="center">   \<a href="[https://github.com/rianfadhilah255-beep](https://github.com/rianfadhilah255-beep)">     GitHub   \</a> \</p>
-
----
-
-\<p align="center">   \<strong>NEXORA\</strong>   \<br/>   \<i>Explore Physics, Empower Learning.\</i>   \<br/>\<br/>   Made with creativity and technology. \</p>
+### Teacher
